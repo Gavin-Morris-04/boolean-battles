@@ -1,6 +1,6 @@
 # Boolean Battles
 
-**Authors:** Gavin Morris, Caiden Bordelon, [other group members]  
+**Authors:** Gavin Morris, Caiden Bordelon
 **Topic:** Boolean Logic Gates
 
 ## Learning Objective
@@ -36,11 +36,25 @@ Boolean Battles is written in plain HTML, CSS, and JavaScript with no libraries 
 - `style.css` contains the layout and colors.
 - `images/` contains the gate symbol pictures.
 
-[Who did what, e.g. "Gavin: game logic. Caiden: layout and images."]
+### Contributions
 
-[How you tested it, e.g. which browsers and devices you played it on.]
+**Gavin Morris**
+- Game logic in `game.js`: the gate functions and random question generator
+- Timer and difficulty curve (10 seconds down to 2)
+- Scoring, HP, streaks, and multipliers
 
-[Optional: Generative AI was used to help find bugs and review code. The team checked and applied every change.]
+**Caiden Bordelon**
+- Page layout and screens in `index.html` and styling in `style.css`
+- Gate symbol images
+- How to Play screen with the truth table
+- Game-over stats and saved best scores
+
+**Together**
+- Game concept and learning objective
+- Testing and bug fixing
+- README, thumbnail, and course submission
+
+Generative AI was used to help find bugs and review code. The team checked and applied every change.
 
 ## Technologies
 
@@ -54,4 +68,3 @@ To run it, open `index.html` in any browser.
 
 - Course lectures on Boolean algebra and logic design (CSC 3501).
 - D. A. Patterson and J. L. Hennessy, *Computer Organization and Design*, appendix "The Basics of Logic Design."
-- Gate symbol images: [where each image came from]
