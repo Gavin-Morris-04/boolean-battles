@@ -12,6 +12,23 @@ const GATES = {
 };
 const GATE_NAMES = Object.keys(GATES);
 
+
+// Picture of each gate's symbol, in the images folder.
+const GATE_IMAGES = {
+  AND: 'images/and.png',
+  OR: 'images/or.png',
+  NOT: 'images/not.png',
+  NAND: 'images/nand.png',
+  NOR: 'images/nor.png',
+  XOR: 'images/xor.jpg',
+  XNOR: 'images/xnor.jpg',
+};
+
+// Load every picture up front so none shows up late on a 2-second timer.
+for (const name of GATE_NAMES) {
+  new Image().src = GATE_IMAGES[name];
+}
+
 // Player stats (reset at the start of every game)
 let hp, highestHp, score, streak, bestStreak, bestMultiplier;
 let questionNumber, correctCount, wrongCount, timeoutCount;
@@ -78,7 +95,8 @@ function nextQuestion() {
   correctAnswer = GATES[gate](inputA, inputB);
 
   el('gateName').textContent = gate;
-  el('picture').innerHTML = drawGate(gate);
+  el('picture').src = GATE_IMAGES[gate];
+  el('picture').alt = gate + ' gate symbol';
   if (gate === 'NOT') {
     el('inputs').innerHTML = `<tr><th>A</th><th>Y</th></tr><tr><td>${inputA}</td><td id="y">?</td></tr>`;
   } else {
@@ -224,47 +242,6 @@ function showMenu() {
   const best = loadBest();
   el('best').textContent = `Best score: ${best.score} | Best streak: ${best.streak} | Most questions: ${best.questions}`;
   showScreen('menu');
-}
-
-// Draws the gate symbol as SVG lines and shapes.
-function drawGate(name) {
-  const isNot = name === 'NOT';
-  const isOrShape = name.includes('OR'); // OR, NOR, XOR, XNOR
-  const hasExtraCurve = name.startsWith('X'); // XOR, XNOR
-  const hasBubble = name.startsWith('N') || name === 'XNOR'; // NOT, NAND, NOR, XNOR
-
-  let body, outputX, wireEndX;
-  if (isNot) {
-    body = 'M110 40 L110 120 L190 80 Z'; // triangle
-    outputX = 190;
-    wireEndX = 110;
-  } else if (isOrShape) {
-    body = 'M105 30 Q185 30 225 80 Q185 130 105 130 Q135 80 105 30 Z'; // curved shield
-    outputX = 225;
-    wireEndX = hasExtraCurve ? 104 : 116;
-  } else {
-    body = 'M110 30 H160 A50 50 0 0 1 160 130 H110 Z'; // D shape
-    outputX = 210;
-    wireEndX = 110;
-  }
-
-  let svg = '';
-  if (isNot) {
-    svg += `<text x="14" y="86">A</text><line x1="34" y1="80" x2="${wireEndX}" y2="80"/>`;
-  } else {
-    svg += `<text x="14" y="61">A</text><line x1="34" y1="55" x2="${wireEndX}" y2="55"/>`;
-    svg += `<text x="14" y="111">B</text><line x1="34" y1="105" x2="${wireEndX}" y2="105"/>`;
-  }
-  if (hasExtraCurve) {
-    svg += '<path class="open" d="M93 30 Q123 80 93 130"/>';
-  }
-  svg += `<path d="${body}"/>`;
-  if (hasBubble) {
-    svg += `<circle cx="${outputX + 6}" cy="80" r="6"/>`;
-    outputX += 12;
-  }
-  svg += `<line x1="${outputX}" y1="80" x2="262" y2="80"/><text x="270" y="86">Y</text>`;
-  return svg;
 }
 
 // Buttons
