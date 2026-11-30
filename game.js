@@ -266,7 +266,7 @@ function drawGate(name) {
   svg += `<line x1="${outputX}" y1="80" x2="262" y2="80"/><text x="270" y="86">Y</text>`;
   return svg;
 }
-//test
+
 // Buttons
 el('playButton').onclick = startGame;
 el('playAgainButton').onclick = startGame;
