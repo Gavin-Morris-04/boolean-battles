@@ -12,16 +12,16 @@ const GATES = {
 };
 const GATE_NAMES = Object.keys(GATES);
 
-
+//test
 // Picture of each gate's symbol, in the images folder.
 const GATE_IMAGES = {
-  AND: 'images/and.png',
-  OR: 'images/or.png',
-  NOT: 'images/not.png',
-  NAND: 'images/nand.png',
-  NOR: 'images/nor.png',
-  XOR: 'images/xor.jpg',
-  XNOR: 'images/xnor.jpg',
+  AND: 'images/AND.png',
+  OR: 'images/OR.png',
+  NOT: 'images/NOT.png',
+  NAND: 'images/NAND.png',
+  NOR: 'images/NOR.png',
+  XOR: 'images/XOR.jpg',
+  XNOR: 'images/XNOR.jpg',
 };
 
 // Load every picture up front so none shows up late on a 2-second timer.
