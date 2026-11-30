@@ -12,7 +12,7 @@ After playing, the player should be able to evaluate the output of the seven bas
 
 ## Educational Purpose
 
-Reading any digital circuit starts with knowing what each gate outputs. Boolean Battles drills those truth tables under a shrinking timer, so players go from working each answer out to recognizing it on sight. Every answer reveals the correct output, and the game-over screen reports accuracy so players can track their progress.After a mistake, the game names the gate and states its rule, and the game-over screen breaks down accuracy for each gate, so players can see which gates they still need to practice.
+Reading any digital circuit starts with knowing what each gate outputs. Boolean Battles drills those truth tables under a shrinking timer, so players go from working each answer out to recognizing it on sight. Every answer reveals the correct output, and the game-over screen reports accuracy so players can track their progress. After a mistake, the game names the gate and states its rule, and the game-over screen breaks down accuracy for each gate, so players can see which gates they still need to practice.
 
 ## Description
 
