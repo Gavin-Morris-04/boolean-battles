@@ -12,7 +12,6 @@ const GATES = {
 };
 const GATE_NAMES = Object.keys(GATES);
 
-//test
 // Picture of each gate's symbol, in the images folder.
 const GATE_IMAGES = {
   AND: 'images/AND.png',
@@ -29,9 +28,21 @@ for (const name of GATE_NAMES) {
   new Image().src = GATE_IMAGES[name];
 }
 
+
+// The rule for each gate, shown after a wrong answer or a timeout.
+const GATE_RULES = {
+  AND: 'AND is 1 only when both inputs are 1.',
+  OR: 'OR is 1 when at least one input is 1.',
+  NOT: 'NOT flips its input.',
+  NAND: 'NAND is 0 only when both inputs are 1.',
+  NOR: 'NOR is 1 only when both inputs are 0.',
+  XOR: 'XOR is 1 when the inputs are different.',
+  XNOR: 'XNOR is 1 when the inputs are the same.',
+};
+
 // Player stats (reset at the start of every game)
 let hp, highestHp, score, streak, bestStreak, bestMultiplier;
-let questionNumber, correctCount, wrongCount, timeoutCount;
+let questionNumber, correctCount, wrongCount, timeoutCount, gateStats;
 
 // The current question
 let gate, inputA, inputB, correctAnswer;
@@ -77,6 +88,8 @@ function startGame() {
   correctCount = 0;
   wrongCount = 0;
   timeoutCount = 0;
+  gateStats = {};
+  for (const name of GATE_NAMES) gateStats[name] = { right: 0, total: 0 };
   gate = null;
   showScreen('game');
   nextQuestion();
@@ -94,9 +107,9 @@ function nextQuestion() {
   inputB = gate === 'NOT' ? null : Math.round(Math.random()); // NOT only has input A
   correctAnswer = GATES[gate](inputA, inputB);
 
-  el('gateName').textContent = gate;
+  el('gateName').textContent = '?';
   el('picture').src = GATE_IMAGES[gate];
-  el('picture').alt = gate + ' gate symbol';
+  el('picture').alt = 'Logic gate symbol';
   if (gate === 'NOT') {
     el('inputs').innerHTML = `<tr><th>A</th><th>Y</th></tr><tr><td>${inputA}</td><td id="y">?</td></tr>`;
   } else {
@@ -144,9 +157,12 @@ function checkAnswer(choice) {
   clearInterval(timerId);
 
   const timedOut = choice === null || performance.now() >= endTime;
+  const correct = !timedOut && choice === correctAnswer;
   let message;
 
-  if (!timedOut && choice === correctAnswer) {
+  gateStats[gate].total++;
+  if (correct) {
+    gateStats[gate].right++;
     streak++;
     correctCount++;
     const points = 100 * getMultiplier();
@@ -167,23 +183,25 @@ function checkAnswer(choice) {
     streak = 0;
     if (timedOut) {
       timeoutCount++;
-      message = `TIME'S UP! The answer was ${correctAnswer}. -10 HP`;
+      message = `TIME'S UP! It was ${gate}, so Y = ${correctAnswer}. ${GATE_RULES[gate]} -10 HP`;
     } else {
       wrongCount++;
-      message = `Wrong! The answer was ${correctAnswer}. -10 HP`;
+      message = `Wrong! It was ${gate}, so Y = ${correctAnswer}. ${GATE_RULES[gate]} -10 HP`;
     }
   }
 
   questionNumber++;
   highestHp = Math.max(highestHp, hp);
+  el('gateName').textContent = gate;
   el('y').textContent = correctAnswer;
   el('message').textContent = message;
   updateStats();
 
+  // Correct answers move on quickly; mistakes stay up long enough to read the rule.
   if (hp > 0) {
-    nextQuestionId = setTimeout(nextQuestion, 600);
+    nextQuestionId = setTimeout(nextQuestion, correct ? 600 : 2500);
   } else {
-    nextQuestionId = setTimeout(showGameOver, 1200);
+    nextQuestionId = setTimeout(showGameOver, 2500);
   }
 }
 
@@ -231,6 +249,12 @@ function showGameOver() {
     ['Best streak ever', best.streak],
     ['Most questions survived', best.questions],
   ];
+
+  for (const name of GATE_NAMES) {
+    const s = gateStats[name];
+    if (s.total > 0) rows.push([name + ' correct', `${s.right} / ${s.total}`]);
+  }
+
   el('results').innerHTML = rows.map((row) => `<tr><td>${row[0]}</td><td>${row[1]}</td></tr>`).join('');
   showScreen('over');
 }
@@ -254,12 +278,12 @@ el('howButton').onclick = () => {
 el('zeroButton').onclick = () => checkAnswer(0);
 el('oneButton').onclick = () => checkAnswer(1);
 
-// Keyboard: G = 1, H = 0. Holding a key down does not answer twice.
+// Keyboard: G or 0 answers 0, H or 1 answers 1 (G is left of H, like the buttons).
 document.addEventListener('keydown', (event) => {
   if (event.repeat) return;
   const key = event.key.toLowerCase();
-  if (key === 'g') checkAnswer(1);
-  if (key === 'h') checkAnswer(0);
+  if (key === 'g' || key === '0') checkAnswer(0);
+  if (key === 'h' || key === '1') checkAnswer(1);
 });
 
 // Pause the timer while the player is on another tab.

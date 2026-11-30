@@ -1,6 +1,9 @@
 # Boolean Battles
 
 **Authors:** Gavin Morris, Caiden Bordelon
+
+
+
 **Topic:** Boolean Logic Gates
 
 ## Learning Objective
@@ -9,7 +12,7 @@ After playing, the player should be able to evaluate the output of the seven bas
 
 ## Educational Purpose
 
-Reading any digital circuit starts with knowing what each gate outputs. Boolean Battles drills those truth tables under a shrinking timer, so players go from working each answer out to recognizing it on sight. Every answer reveals the correct output, and the game-over screen reports accuracy so players can track their progress.
+Reading any digital circuit starts with knowing what each gate outputs. Boolean Battles drills those truth tables under a shrinking timer, so players go from working each answer out to recognizing it on sight. Every answer reveals the correct output, and the game-over screen reports accuracy so players can track their progress.After a mistake, the game names the gate and states its rule, and the game-over screen breaks down accuracy for each gate, so players can see which gates they still need to practice.
 
 ## Description
 
@@ -18,7 +21,7 @@ Boolean Battles is a survival arcade game. Each round shows a logic gate symbol,
 ## How to Play
 
 1. Press **Play**.
-2. Read the gate and its inputs, then choose the output: click or tap **0** or **1**, or press **H** for 0 and **G** for 1.
+2. Identify the gate from its symbol, then choose the output Y: click or tap **0** or **1**, or press **G** (or 0) for 0 and **H** (or 1) for 1. The gate's name is revealed after you answer.
 3. You start with 100 HP. A wrong answer or a timeout costs 10 HP. The game ends at 0 HP.
 4. Each correct answer is worth 100 points times your multiplier.
 5. A streak of 3 gives 2x points and +25 HP. A streak of 5 gives 5x points and another +25 HP. A miss resets the streak.
