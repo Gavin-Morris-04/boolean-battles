@@ -1,11 +1,15 @@
 # Boolean Battles
 
-**Author:** Gavin Morris and Caiden Bordelon
+**Authors:** Gavin Morris, Caiden Bordelon, [other group members]  
 **Topic:** Boolean Logic Gates
 
 ## Learning Objective
 
-Evaluate the output of the seven basic logic gates (AND, OR, NOT, NAND, NOR, XOR, XNOR) from their circuit symbols and input values, quickly and accurately.
+After playing, the player should be able to evaluate the output of the seven basic logic gates (AND, OR, NOT, NAND, NOR, XOR, XNOR) from their circuit symbols and input values, quickly and accurately.
+
+## Educational Purpose
+
+Reading any digital circuit starts with knowing what each gate outputs. Boolean Battles drills those truth tables under a shrinking timer, so players go from working each answer out to recognizing it on sight. Every answer reveals the correct output, and the game-over screen reports accuracy so players can track their progress.
 
 ## Description
 
@@ -23,10 +27,25 @@ Boolean Battles is a survival arcade game. Each round shows a logic gate symbol,
 
 **How to Play** on the main menu includes the full truth table for every gate.
 
+## Development
+
+Boolean Battles is written in plain HTML, CSS, and JavaScript with no libraries or build step.
+
+- `index.html` contains the three screens: main menu, game, and game over.
+- `game.js` contains the game logic: the gate functions, random questions (never the same gate twice in a row), the timer, scoring and streaks, and saving best results in the browser's localStorage.
+- `style.css` contains the layout and colors.
+- `images/` contains the gate symbol pictures.
+
+[Who did what, e.g. "Gavin: game logic. Caiden: layout and images."]
+
+[How you tested it, e.g. which browsers and devices you played it on.]
+
+[Optional: Generative AI was used to help find bugs and review code. The team checked and applied every change.]
+
 ## Technologies
 
 - HTML (`index.html`), CSS (`style.css`), and plain JavaScript (`game.js`)
-- SVG for the logic gate symbols
+- PNG and JPG images for the logic gate symbols (`images/`)
 - No libraries, build step, or network access
 
 To run it, open `index.html` in any browser.
@@ -34,3 +53,5 @@ To run it, open `index.html` in any browser.
 ## References
 
 - Course lectures on Boolean algebra and logic design (CSC 3501).
+- D. A. Patterson and J. L. Hennessy, *Computer Organization and Design*, appendix "The Basics of Logic Design."
+- Gate symbol images: [where each image came from]
