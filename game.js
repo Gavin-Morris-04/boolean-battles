@@ -241,11 +241,9 @@ function showGameOver() {
     ['Correct', correctCount],
     ['Incorrect', wrongCount],
     ['Timeouts', timeoutCount],
-    ['Accuracy', Math.round((correctCount / questionNumber) * 100) + '%'],
-    ['Longest streak', bestStreak],
+    ['Accuracy', questionNumber ? Math.round((correctCount / questionNumber) * 100) + '%' : '-'],    ['Longest streak', bestStreak],
     ['Highest multiplier', bestMultiplier + 'x'],
-    ['Fastest timer reached', secondsFor(questionNumber - 1) + ' seconds'],
-    ['Best score ever', best.score],
+    ['Fastest timer reached', secondsFor(Math.max(0, questionNumber - 1)) + ' seconds'],    ['Best score ever', best.score],
     ['Best streak ever', best.streak],
     ['Most questions survived', best.questions],
   ];
@@ -268,6 +266,14 @@ function showMenu() {
   showScreen('menu');
 }
 
+// Ends the run early and shows the results.
+function endGame() {
+  if (mode === 'menu' || mode === 'over') return;
+  clearInterval(timerId);
+  clearTimeout(nextQuestionId);
+  showGameOver();
+}
+
 // Buttons
 el('playButton').onclick = startGame;
 el('playAgainButton').onclick = startGame;
@@ -276,7 +282,7 @@ el('howButton').onclick = () => {
   el('how').hidden = !el('how').hidden;
 };
 el('zeroButton').onclick = () => checkAnswer(0);
-el('oneButton').onclick = () => checkAnswer(1);
+el('endButton').onclick = endGame;
 
 // Keyboard: G or 0 answers 0, H or 1 answers 1 (G is left of H, like the buttons).
 document.addEventListener('keydown', (event) => {
